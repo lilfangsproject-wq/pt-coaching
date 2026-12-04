@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Onboarding Intake | AU Online PT Coaching</title>
+  <meta name="description" content="Preview the AU Online PT Coaching client intake form in your browser." />
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Client Onboarding Intake | AU Online PT Coaching">
+  <meta property="og:description" content="Preview the AU Online PT Coaching client intake form in your browser.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 36px 0 56px;
+    }
+
+    .intro {
+      margin-bottom: 24px;
+    }
+
+    .intro h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .session-banner {
+      display: none;
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      color: var(--accent-dark);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .session-banner.visible {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    #intakeForm[hidden] { display: none; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+
+    .disclaimer-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .submit-btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .confirmation {
+      display: none;
+      margin-top: 20px;
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .confirmation.visible {
+      display: block;
+    }
+
+    .confirmation h2 {
+      font-size: 1.15rem;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .confirmation p,
+    .confirmation li {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .confirmation ul {
+      margin-top: 10px;
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">AU Online <span>PT Coaching</span></a>
+      <a class="back-link" href="index.html">← Back to Coaching Tiers</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="intro">
+        <h1>Client Onboarding Intake</h1>
+        <p>Use sample details to preview the intake. Your entries stay on this page.</p>
+      </div>
+
+      <div id="sessionBanner" class="session-banner" role="status" aria-live="polite"></div>
+
+      <noscript><p>Enable JavaScript to preview the intake.</p></noscript>
+      <form id="intakeForm" class="card" hidden>
+        <input type="hidden" id="sessionId" name="session_id" value="" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="tier">Selected Coaching Tier</label>
+            <select id="tier" name="tier" required>
+              <option value="" disabled selected>Select your coaching tier</option>
+              <option value="training-only">Tier 1 — Training-Only (A$79 one-time)</option>
+              <option value="coaching-checkins">Tier 2 — Coaching with Check-Ins (A$199 / month)</option>
+              <option value="high-touch">Tier 3 — High-Touch 1:1 (A$349 / month)</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="form-grid two-col">
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="e.g. Jordan Taylor" required />
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="jordan@example.com.au" required />
+          </div>
+          <div class="field">
+            <label for="phone">Mobile (optional, AU)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" />
+          </div>
+          <div class="field">
+            <label for="timezone">Australian State / Timezone</label>
+            <select id="timezone" name="timezone" required>
+              <option value="AEST/AEDT">NSW / VIC / TAS / ACT (AEST/AEDT)</option>
+              <option value="AEST">QLD (AEST)</option>
+              <option value="ACST/ACDT">SA / NT (ACST/ACDT)</option>
+              <option value="AWST">WA (AWST)</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="form-grid two-col">
+          <div class="field">
+            <label for="primaryGoal">Primary Goal (Next 8–12 Weeks)</label>
+            <select id="primaryGoal" name="primaryGoal" required>
+              <option value="strength-hypertrophy">Build Strength &amp; Lean Muscle</option>
+              <option value="fat-loss-conditioning">Body Recomposition &amp; Conditioning</option>
+              <option value="athletic-performance">Athletic Performance &amp; Power</option>
+              <option value="consistency-return">Return to Consistent Training</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="daysPerWeek">Training Days per Week</label>
+            <select id="daysPerWeek" name="daysPerWeek" required>
+              <option value="2">2 days / week</option>
+              <option value="3">3 days / week</option>
+              <option value="4" selected>4 days / week</option>
+              <option value="5">5 days / week</option>
+              <option value="6">6 days / week</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top: 18px;">
+          <div class="field">
+            <label for="equipment">Equipment &amp; Gym Access</label>
+            <textarea id="equipment" name="equipment" placeholder="Commercial gym, home barbell/rack, dumbbells only, or bodyweight + bands..." required></textarea>
+          </div>
+          <div class="field">
+            <label for="healthNotes">Injuries, Limitations &amp; Training History</label>
+            <textarea id="healthNotes" name="healthNotes" placeholder="List any current aches, past surgeries, or movements to avoid."></textarea>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="disclaimer-box">
+          <strong>Australian Health &amp; Coaching Disclaimer:</strong>
+          Coaching recommendations are for general fitness and strength development only and are not a substitute for medical advice, physiotherapy, or clinical diagnosis. If you experience pain, dizziness, or have a medical condition, please obtain clearance from an Australian GP or allied health practitioner before training.
+          <label class="checkbox-row" for="disclaimerAck">
+            <input id="disclaimerAck" name="disclaimerAck" type="checkbox" required />
+            <span>I confirm the details above are accurate and I acknowledge the Australian Health &amp; Coaching Disclaimer.</span>
+          </label>
+        </div>
+
+        <button class="submit-btn" type="submit">Preview Intake Summary</button>
+      </form>
+
+      <section id="confirmation" class="confirmation" aria-live="polite">
+        <h2>Intake Summary</h2>
+        <p>This preview stays in your browser.</p>
+        <ul id="confirmationDetails"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const VALID_TIERS = new Set(['training-only', 'coaching-checkins', 'high-touch']);
+      const searchParams = new URLSearchParams(window.location.search);
+      const rawTier = (searchParams.get('tier') || '').trim().toLowerCase();
+      const rawSessionId = (searchParams.get('session_id') || '').trim();
+
+      const tierSelect = document.getElementById('tier');
+      const sessionIdInput = document.getElementById('sessionId');
+      const sessionBanner = document.getElementById('sessionBanner');
+      const intakeForm = document.getElementById('intakeForm');
+      const confirmation = document.getElementById('confirmation');
+      const confirmationDetails = document.getElementById('confirmationDetails');
+
+      if (VALID_TIERS.has(rawTier)) {
+        tierSelect.value = rawTier;
+      }
+
+      if (rawSessionId) {
+        sessionIdInput.value = rawSessionId;
+      }
+
+      if (VALID_TIERS.has(rawTier) || rawSessionId) {
+        const parts = [];
+        if (VALID_TIERS.has(rawTier)) {
+          parts.push('Tier pre-selected: ' + rawTier);
+        }
+        if (rawSessionId) {
+          parts.push('Checkout session: ' + rawSessionId);
+        }
+        sessionBanner.textContent = parts.join(' · ');
+        sessionBanner.classList.add('visible');
+      }
+
+      intakeForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const formData = new FormData(intakeForm);
+        const rows = [
+          ['Tier', formData.get('tier') || 'Not specified'],
+          ['Session ID', formData.get('session_id') || 'Direct intake (no session_id)'],
+          ['Client', formData.get('fullName') || ''],
+          ['Email', formData.get('email') || ''],
+          ['Timezone', formData.get('timezone') || ''],
+          ['Goal', formData.get('primaryGoal') || ''],
+          ['Training Days', (formData.get('daysPerWeek') || '') + ' / week']
+        ];
+
+        confirmationDetails.innerHTML = '';
+        rows.forEach(function (pair) {
+          const li = document.createElement('li');
+          li.textContent = pair[0] + ': ' + pair[1];
+          confirmationDetails.appendChild(li);
+        });
+        confirmation.classList.add('visible');
+      });
+      intakeForm.hidden = false;
+    })();
+  </script>
+</body>
+</html>

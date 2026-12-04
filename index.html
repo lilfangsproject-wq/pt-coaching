@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online PT Coaching | Structured Training &amp; 1:1 Support (AU)</title>
+  <meta name="description" content="Evidence-based online personal training for busy Australians. Choose Training-Only, Coaching with Check-Ins, or High-Touch 1:1 support." />
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Online PT Coaching | Structured Training &amp; 1:1 Support (AU)">
+  <meta property="og:description" content="Evidence-based online personal training for busy Australians. Choose Training-Only, Coaching with Check-Ins, or High-Touch 1:1 support.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --highlight: #0284c7;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #99f6e4;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 52px 0 40px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 13px 20px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .section {
+      padding: 36px 0 56px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 860px) {
+      .tiers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .tier-card.featured {
+      border: 2px solid var(--accent);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .tier-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .tier-summary {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+
+    .price span {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .features li {
+      font-size: 0.93rem;
+      color: var(--ink);
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .tier-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .intake-link {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      padding: 6px 4px;
+    }
+
+    .intake-link:hover {
+      text-decoration: underline;
+    }
+
+    .how-it-works {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 44px 0;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .step-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .step-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .disclaimer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .disclaimer-box strong {
+      color: var(--ink);
+    }
+    .btn[aria-disabled="true"] { opacity: .65; cursor: default; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">AU Online <span>PT Coaching</span></a>
+      <a class="nav-cta" href="#tiers">Compare Tiers</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Australian Online Coaching · Test-Mode Ready</span>
+        <h1>Structured Strength &amp; Conditioning Built Around Your Week</h1>
+        <p>
+          Pick the level of support that fits your schedule and budget — from a standalone custom training block to weekly check-ins or high-touch 1:1 coaching.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tiers">View Coaching Tiers</a>
+          <a class="btn btn-secondary" href="intake.html">Go to Client Intake</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tiers">
+      <div class="container">
+        <div class="section-head">
+          <h2>Three Clear Coaching Tiers</h2>
+          <p>All pricing in Australian Dollars (AUD). Stripe test checkout requires a configured link. You can preview the intake for any tier.</p>
+        </div>
+
+        <div class="tiers-grid">
+          <!-- Tier 1 -->
+          <article class="tier-card" data-tier="training-only">
+            <div>
+              <span class="tier-badge">Tier 1</span>
+              <h3>Training-Only</h3>
+              <p class="tier-summary">A tailored 8-week training block built for your equipment, schedule, and experience level.</p>
+              <div class="price">A$79 <span>one-time</span></div>
+              <ul class="features">
+                <li>Custom gym or home training split</li>
+                <li>Exercise video cues &amp; progression targets</li>
+                <li>Delivered within 48 hours of intake</li>
+                <li>One Week-1 load &amp; movement adjustment</li>
+              </ul>
+            </div>
+            <div class="tier-actions">
+              <a class="btn btn-secondary btn-block" data-checkout-placeholder="#STRIPE-TEST-TRAINING-ONLY" aria-disabled="true">Start Training-Only — A$79</a>
+              <a class="intake-link" href="intake.html?tier=training-only">Preview Training-Only intake →</a>
+            </div>
+          </article>
+
+          <!-- Tier 2 -->
+          <article class="tier-card featured" data-tier="coaching-checkins">
+            <div>
+              <span class="tier-badge">Tier 2 · Most Popular</span>
+              <h3>Coaching with Check-Ins</h3>
+              <p class="tier-summary">Ongoing adaptive programming with structured weekly check-ins and habit accountability.</p>
+              <div class="price">A$199 <span>/ month</span></div>
+              <ul class="features">
+                <li>Everything in Training-Only, updated monthly</li>
+                <li>Weekly asynchronous video &amp; metric check-in</li>
+                <li>Form review on key compound lifts</li>
+                <li>Macronutrient &amp; protein targets tailored to goals</li>
+              </ul>
+            </div>
+            <div class="tier-actions">
+              <a class="btn btn-primary btn-block" data-checkout-placeholder="#STRIPE-TEST-COACHING-CHECKINS" aria-disabled="true">Start Coaching with Check-Ins — A$199/mo</a>
+              <a class="intake-link" href="intake.html?tier=coaching-checkins">Preview Coaching with Check-Ins intake →</a>
+            </div>
+          </article>
+
+          <!-- Tier 3 -->
+          <article class="tier-card" data-tier="high-touch">
+            <div>
+              <span class="tier-badge">Tier 3</span>
+              <h3>High-Touch 1:1</h3>
+              <p class="tier-summary">Direct priority coaching for athletes, busy executives, or complex rehab-to-performance goals.</p>
+              <div class="price">A$349 <span>/ month</span></div>
+              <ul class="features">
+                <li>Everything in Coaching with Check-Ins</li>
+                <li>Priority 24-hour messaging access (Mon–Sat AEST)</li>
+                <li>Fortnightly 1:1 live video strategy &amp; technique call</li>
+                <li>Real-time travel &amp; schedule session swaps</li>
+              </ul>
+            </div>
+            <div class="tier-actions">
+              <a class="btn btn-secondary btn-block" data-checkout-placeholder="#STRIPE-TEST-HIGH-TOUCH" aria-disabled="true">Start High-Touch 1:1 — A$349/mo</a>
+              <a class="intake-link" href="intake.html?tier=high-touch">Preview High-Touch 1:1 intake →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>How Onboarding Works</h2>
+          <p>The intended onboarding flow once checkout and intake submission are configured.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num">Step 01</div>
+            <h3>Select Your Tier</h3>
+            <p>Choose Training-Only, Coaching with Check-Ins, or High-Touch 1:1 and complete Stripe checkout.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Step 02</div>
+            <h3>Submit Client Intake</h3>
+            <p>Stripe redirects to the intake form with your tier and <code>session_id</code> pre-filled.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">Step 03</div>
+            <h3>Receive Your Setup</h3>
+            <p>Your coach reviews your movement history, equipment, and schedule, then delivers your program within 48 hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong>Australian Health &amp; Medical Disclaimer:</strong>
+        Online personal training and general nutrition guidance provided through this service are for educational and fitness coaching purposes only and do not constitute medical advice, physiotherapy, or clinical dietetics. If you have a pre-existing injury, cardiovascular condition, or medical concern, consult an Australian-registered medical practitioner (GP) or allied health professional before starting a new exercise regimen.
+      </div>
+      <p>AU Online PT Coaching · Test-mode preview</p>
+    </div>
+  </footer>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      function isValidStripeCheckoutUrl(value) {
+        if (typeof value !== 'string') return false;
+        var trimmed = value.trim();
+        if (!/^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9_/?=&.-]+$/.test(trimmed)) {
+          return false;
+        }
+        try {
+          var parsed = new URL(trimmed);
+          return parsed.protocol === 'https:' &&
+            parsed.hostname === 'buy.stripe.com' &&
+            parsed.pathname.length > 1;
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      function applyCheckoutLinks(config) {
+        var links = config && config.checkoutLinks;
+        if (!links || typeof links !== 'object') return;
+
+        var cards = document.querySelectorAll('[data-tier]');
+        for (var i = 0; i < cards.length; i += 1) {
+          var card = cards[i];
+          var tier = card.getAttribute('data-tier');
+          var configuredUrl = tier ? links[tier] : '';
+          if (!isValidStripeCheckoutUrl(configuredUrl)) continue;
+
+          var cta = card.querySelector('.tier-actions a.btn');
+          if (cta) {
+            cta.setAttribute('href', configuredUrl.trim());
+            cta.removeAttribute('aria-disabled');
+          }
+        }
+      }
+
+      applyCheckoutLinks(window.PT_COACHING_CONFIG);
+    })();
+  </script>
+</body>
+</html>
