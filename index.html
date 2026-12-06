@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online PT Coaching | Structured Training &amp; 1:1 Support (AU)</title>
+  <title>Online PT Coaching in Australia — three levels of support</title>
   <meta name="description" content="Evidence-based online personal training for busy Australians. Choose Training-Only, Coaching with Check-Ins, or High-Touch 1:1 support." />
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_AU">
-  <meta property="og:title" content="Online PT Coaching | Structured Training &amp; 1:1 Support (AU)">
+  <meta property="og:title" content="Online PT Coaching in Australia — three levels of support">
   <meta property="og:description" content="Evidence-based online personal training for busy Australians. Choose Training-Only, Coaching with Check-Ins, or High-Touch 1:1 support.">
   <style>
     :root {
@@ -372,14 +372,15 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Australian Online Coaching · Test-Mode Ready</span>
-        <h1>Structured Strength &amp; Conditioning Built Around Your Week</h1>
+        <span class="eyebrow">Australian online coaching · Perth, WA</span>
+        <h1>Coaching built around your roster — not the other way round</h1>
         <p>
           Pick the level of support that fits your schedule and budget — from a standalone custom training block to weekly check-ins or high-touch 1:1 coaching.
         </p>
+        <p style="margin-top: 14px; color: var(--muted); font-size: 0.95rem;">Programmed by an ex-pro bodybuilder — never copy-pasted from templates.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#tiers">View Coaching Tiers</a>
-          <a class="btn btn-secondary" href="intake.html">Go to Client Intake</a>
+          <a class="btn btn-primary" href="#tiers">Compare tiers &amp; pricing</a>
+          <a class="btn btn-secondary" href="intake.html">Preview the intake form</a>
         </div>
       </div>
     </section>
@@ -388,7 +389,8 @@
       <div class="container">
         <div class="section-head">
           <h2>Three Clear Coaching Tiers</h2>
-          <p>All pricing in Australian Dollars (AUD). Stripe test checkout requires a configured link. You can preview the intake for any tier.</p>
+          <p>Prices in Australian Dollars. Cancel monthly tiers anytime.</p>
+          <!-- Internal: Stripe test checkout requires a configured link. Preview links for each tier remain on this page. -->
         </div>
 
         <div class="tiers-grid">
@@ -494,10 +496,14 @@
   <script src="config.js"></script>
   <script>
     (function () {
-      function isValidStripeCheckoutUrl(value) {
+      function isValidStripeCheckoutUrl(value, stripeMode) {
         if (typeof value !== 'string') return false;
         var trimmed = value.trim();
-        if (!/^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9_/?=&.-]+$/.test(trimmed)) {
+        var liveMode = stripeMode === 'live';
+        var pattern = liveMode
+          ? /^https:\/\/buy\.stripe\.com\/(?!test_)(?!live_)[A-Za-z0-9/?=&.-]+$/
+          : /^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9_/?=&.-]+$/;
+        if (!pattern.test(trimmed)) {
           return false;
         }
         try {
@@ -513,13 +519,14 @@
       function applyCheckoutLinks(config) {
         var links = config && config.checkoutLinks;
         if (!links || typeof links !== 'object') return;
+        var stripeMode = config && config.stripeMode === 'live' ? 'live' : 'test';
 
         var cards = document.querySelectorAll('[data-tier]');
         for (var i = 0; i < cards.length; i += 1) {
           var card = cards[i];
           var tier = card.getAttribute('data-tier');
           var configuredUrl = tier ? links[tier] : '';
-          if (!isValidStripeCheckoutUrl(configuredUrl)) continue;
+          if (!isValidStripeCheckoutUrl(configuredUrl, stripeMode)) continue;
 
           var cta = card.querySelector('.tier-actions a.btn');
           if (cta) {

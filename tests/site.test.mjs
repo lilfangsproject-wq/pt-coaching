@@ -218,3 +218,98 @@ test('index.html loads config.js and updates tier CTA hrefs only for valid https
   assert.equal(configuredHrefs['coaching-checkins'], null);
   assert.equal(configuredHrefs['high-touch'], null);
 });
+
+test('config.js defaults to stripeMode "test" and index.html accepts bare live Payment Links only in "live" mode', () => {
+  const configSandbox = { window: {} };
+  vm.runInNewContext(configJs, configSandbox);
+  const defaultMode = configSandbox.window.PT_COACHING_CONFIG.stripeMode;
+  assert.equal(defaultMode, 'test', 'config.js must default stripeMode to "test"');
+
+  const scriptMatches = [...indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+  const inlineScript = scriptMatches[scriptMatches.length - 1][1];
+
+  const runWithMode = (stripeMode, checkoutLinks) => {
+    const ctas = TIERS.map((tier) => ({
+      tier: tier.slug,
+      href: null,
+      setAttribute(name, value) {
+        if (name === 'href') this.href = value;
+      },
+      removeAttribute() {}
+    }));
+
+    const cards = ctas.map((cta) => ({
+      getAttribute(name) {
+        return name === 'data-tier' ? cta.tier : null;
+      },
+      querySelector(selector) {
+        return selector === '.tier-actions a.btn' ? cta : null;
+      }
+    }));
+
+    const sandbox = {
+      URL,
+      window: {},
+      document: {
+        querySelectorAll(selector) {
+          return selector === '[data-tier]' ? cards : [];
+        }
+      }
+    };
+
+    vm.runInNewContext(configJs, sandbox);
+    sandbox.window.PT_COACHING_CONFIG = {
+      brandName: 'AU Online PT Coaching',
+      supportEmail: 'coaching-test@example.com.au',
+      stripeMode,
+      checkoutLinks
+    };
+    vm.runInNewContext(inlineScript, sandbox);
+
+    return Object.fromEntries(ctas.map((cta) => [cta.tier, cta.href]));
+  };
+
+  const liveLinks = {
+    'training-only': 'https://buy.stripe.com/fZu6oI3N32zCaKu7j45J600',
+    'coaching-checkins': 'https://buy.stripe.com/7sYeVe97n1vy3i2avg5J601',
+    'high-touch': 'https://buy.stripe.com/cTd8eH2P55wBq7k8m9L702'
+  };
+
+  // test mode: bare live links stay rejected
+  const testModeState = runWithMode('test', liveLinks);
+  for (const tier of TIERS) {
+    assert.equal(testModeState[tier.slug], null, `test mode must reject bare live link for ${tier.slug}`);
+  }
+
+  // test mode: live_ prefixed links also rejected
+  const testPrefixed = runWithMode('test', {
+    'training-only': 'https://buy.stripe.com/live_training_only_1',
+    'coaching-checkins': 'https://buy.stripe.com/test_ok_in_test_mode',
+    'high-touch': 'https://buy.stripe.com/live_high_touch_3'
+  });
+  assert.equal(testPrefixed['training-only'], null);
+  assert.equal(testPrefixed['coaching-checkins'], 'https://buy.stripe.com/test_ok_in_test_mode');
+  assert.equal(testPrefixed['high-touch'], null);
+
+  // live mode: bare live links enabled, test_ links rejected, cross-host spoofed rejected
+  const liveModeState = runWithMode('live', {
+    'training-only': liveLinks['training-only'],
+    'coaching-checkins': 'https://buy.stripe.com/test_wrong_mode_link',
+    'high-touch': 'https://evil.example/buy.stripe.com/cTd8eH2P55wBq7k8m9L702'
+  });
+  assert.equal(liveModeState['training-only'], liveLinks['training-only']);
+  assert.equal(liveModeState['coaching-checkins'], null);
+  assert.equal(liveModeState['high-touch'], null);
+
+  // live mode: live_ prefixed links still rejected (bare IDs only)
+  const livePrefixed = runWithMode('live', {
+    'training-only': 'https://buy.stripe.com/live_training_only_1'
+  });
+  assert.equal(livePrefixed['training-only'], null);
+
+  // live mode: http and invalid hosts rejected
+  const liveInsecure = runWithMode('live', {
+    'training-only': 'http://buy.stripe.com/fZu6oI3N32zCaKu7j45J600'
+  });
+  assert.equal(liveInsecure['training-only'], null);
+});
