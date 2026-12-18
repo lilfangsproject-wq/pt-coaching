@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Client Onboarding Intake | AU Online PT Coaching</title>
-  <meta name="description" content="Preview the AU Online PT Coaching client intake form in your browser." />
+  <title>Coaching Email Intake | AU Online PT Coaching</title>
+  <meta name="description" content="Prepare a short coaching intake email draft with your chosen tier, training goals, and weekly availability." />
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_AU">
-  <meta property="og:title" content="Client Onboarding Intake | AU Online PT Coaching">
-  <meta property="og:description" content="Preview the AU Online PT Coaching client intake form in your browser.">
+  <meta property="og:title" content="Coaching Email Intake | AU Online PT Coaching">
+  <meta property="og:description" content="Prepare a short coaching intake email draft with your chosen tier, training goals, and weekly availability.">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <style>
@@ -21,6 +21,12 @@
       --accent: #0f766e;
       --accent-dark: #115e59;
       --accent-soft: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-ink: #78350f;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-ink: #991b1b;
       --radius: 14px;
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
@@ -37,6 +43,15 @@
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 2px;
     }
 
     .container {
@@ -57,6 +72,7 @@
       justify-content: space-between;
       padding: 14px 0;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -86,12 +102,13 @@
     }
 
     .intro {
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .intro h1 {
       font-size: clamp(1.6rem, 3.5vw, 2.2rem);
       letter-spacing: -0.02em;
+      line-height: 1.2;
       margin-bottom: 8px;
     }
 
@@ -100,41 +117,59 @@
       font-size: 0.98rem;
     }
 
-    .session-banner {
+    .privacy-note {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .tier-banner {
       display: none;
       background: var(--accent-soft);
       border: 1px solid #99f6e4;
       color: var(--accent-dark);
       border-radius: 10px;
       padding: 12px 16px;
-      font-size: 0.9rem;
-      margin-bottom: 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
-    .session-banner.visible {
+    .tier-banner.visible {
       display: block;
+    }
+
+    .tier-banner.warning {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-ink);
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px 22px;
+      padding: 24px 22px;
       box-shadow: var(--shadow);
     }
 
-    #intakeForm[hidden] { display: none; }
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .form-grid.two-col {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     .field {
@@ -144,15 +179,17 @@
     }
 
     label {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--ink);
     }
 
+    .field-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
     input[type="text"],
-    input[type="email"],
-    input[type="tel"],
-    input[type="number"],
     select,
     textarea {
       width: 100%;
@@ -161,7 +198,7 @@
       font-family: inherit;
       color: var(--ink);
       background: #ffffff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--muted);
       border-radius: 9px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -169,20 +206,167 @@
     input:focus,
     select:focus,
     textarea:focus {
-      outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
     }
 
     textarea {
-      min-height: 96px;
+      min-height: 92px;
       resize: vertical;
     }
 
-    .section-divider {
-      border: 0;
+    .form-error {
+      display: none;
+      margin-top: 16px;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-ink);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .actions-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      color: #ffffff;
+      background: var(--accent);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-secondary:hover {
+      background: #ccfbf1;
+    }
+
+    .send-reminder {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .draft-status {
+      display: none;
+      margin-top: 16px;
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: var(--accent-dark);
+    }
+
+    .draft-status.visible {
+      display: block;
+    }
+
+    .draft-status a {
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .copy-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .copy-block + .copy-block {
+      margin-top: 18px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
-      margin: 22px 0;
+    }
+
+    .copy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-status {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .email-target {
+      width: 100%;
+      display: block;
+      padding: 10px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.94rem;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .draft-preview {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
     .disclaimer-box {
@@ -190,75 +374,25 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px 16px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 10px;
-      font-size: 0.9rem;
-      color: var(--ink);
-    }
-
-    .checkbox-row input[type="checkbox"] {
-      margin-top: 4px;
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .submit-btn {
-      margin-top: 22px;
-      width: 100%;
-      padding: 14px 20px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-      background: var(--accent);
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .submit-btn:hover {
-      background: var(--accent-dark);
-    }
-
-    .confirmation {
-      display: none;
       margin-top: 20px;
-      background: var(--accent-soft);
-      border: 1px solid #99f6e4;
-      border-radius: 12px;
-      padding: 20px;
     }
 
-    .confirmation.visible {
-      display: block;
-    }
-
-    .confirmation h2 {
-      font-size: 1.15rem;
-      color: var(--accent-dark);
-      margin-bottom: 8px;
-    }
-
-    .confirmation p,
-    .confirmation li {
-      font-size: 0.92rem;
+    .disclaimer-box strong {
       color: var(--ink);
     }
 
-    .confirmation ul {
-      margin-top: 10px;
-      padding-left: 18px;
-      display: grid;
-      gap: 4px;
+    .noscript-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .noscript-card p + p {
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -273,16 +407,21 @@
   <main>
     <div class="container">
       <div class="intro">
-        <h1>Start your onboarding — about 3 minutes</h1>
-        <p>Use sample details to preview the intake. Your entries stay on this page.</p>
+        <h1>Start your coaching intake by email</h1>
+        <p>Pick your coaching tier, add your goals and weekly availability, then open a prefilled draft in your email app. Nothing is sent from this page — you review and press Send yourself.</p>
+        <p class="privacy-note">Initial enquiry only: do not include medical, injury, or payment details in this email.</p>
       </div>
 
-      <div id="sessionBanner" class="session-banner" role="status" aria-live="polite"></div>
+      <div id="tierBanner" class="tier-banner" role="status" aria-live="polite"></div>
 
-      <noscript><p>Enable JavaScript to preview the intake.</p></noscript>
-      <form id="intakeForm" class="card" hidden>
-        <input type="hidden" id="sessionId" name="session_id" value="" />
+      <noscript>
+        <div class="noscript-card">
+          <p><strong>Email coaching intake directly:</strong> send your chosen coaching tier, training goals, and weekly availability to <code>planstickcoaching@proton.me</code>.</p>
+          <p>Nothing is sent from this website. Keep medical, injury, and payment details out of your first email.</p>
+        </div>
+      </noscript>
 
+      <form id="intakeForm" class="card" novalidate hidden>
         <div class="form-grid">
           <div class="field">
             <label for="tier">Selected Coaching Tier</label>
@@ -293,148 +432,336 @@
               <option value="high-touch">Tier 3 — High-Touch 1:1 (A$349 / month)</option>
             </select>
           </div>
-        </div>
 
-        <hr class="section-divider" />
+          <div class="field">
+            <label for="clientName">Your Name (optional)</label>
+            <input id="clientName" name="clientName" type="text" autocomplete="name" placeholder="e.g. Jordan" />
+          </div>
 
-        <div class="form-grid two-col">
           <div class="field">
-            <label for="fullName">Full Name</label>
-            <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="e.g. Jordan Taylor" required />
+            <label for="goals">Training Goals</label>
+            <span class="field-hint">What do you want to work on over the next 8 to 12 weeks?</span>
+            <textarea id="goals" name="goals" placeholder="e.g. Build strength and stay consistent around an 8-on/8-off roster" required></textarea>
           </div>
+
           <div class="field">
-            <label for="email">Email Address</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="jordan@example.com.au" required />
-          </div>
-          <div class="field">
-            <label for="phone">Mobile (optional, AU)</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" />
-          </div>
-          <div class="field">
-            <label for="timezone">Australian State / Timezone</label>
-            <select id="timezone" name="timezone" required>
-              <option value="AEST/AEDT">NSW / VIC / TAS / ACT (AEST/AEDT)</option>
-              <option value="AEST">QLD (AEST)</option>
-              <option value="ACST/ACDT">SA / NT (ACST/ACDT)</option>
-              <option value="AWST">WA (AWST)</option>
-            </select>
+            <label for="availability">Weekly Availability</label>
+            <span class="field-hint">Share your usual training days, time window, and Australian timezone.</span>
+            <textarea id="availability" name="availability" placeholder="e.g. 4 days/week, mornings around 6 am AWST" required></textarea>
           </div>
         </div>
 
-        <hr class="section-divider" />
+        <div id="formError" class="form-error" role="alert"></div>
 
-        <div class="form-grid two-col">
-          <div class="field">
-            <label for="primaryGoal">Primary Goal (Next 8–12 Weeks)</label>
-            <select id="primaryGoal" name="primaryGoal" required>
-              <option value="strength-hypertrophy">Build Strength &amp; Lean Muscle</option>
-              <option value="fat-loss-conditioning">Body Recomposition &amp; Conditioning</option>
-              <option value="athletic-performance">Athletic Performance &amp; Power</option>
-              <option value="consistency-return">Return to Consistent Training</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="daysPerWeek">Training Days per Week</label>
-            <select id="daysPerWeek" name="daysPerWeek" required>
-              <option value="2">2 days / week</option>
-              <option value="3">3 days / week</option>
-              <option value="4" selected>4 days / week</option>
-              <option value="5">5 days / week</option>
-              <option value="6">6 days / week</option>
-            </select>
-          </div>
+        <div class="actions-row">
+          <button id="openDraftBtn" class="btn btn-primary" type="submit">Open Email Draft</button>
         </div>
+        <p class="send-reminder">This opens a prefilled draft in your email app. You still need to press <strong>Send</strong> to deliver it.</p>
 
-        <div class="form-grid" style="margin-top: 18px;">
-          <div class="field">
-            <label for="equipment">Equipment &amp; Gym Access</label>
-            <textarea id="equipment" name="equipment" placeholder="Commercial gym, home barbell/rack, dumbbells only, or bodyweight + bands..." required></textarea>
-          </div>
-          <div class="field">
-            <label for="healthNotes">Injuries, Limitations &amp; Training History</label>
-            <textarea id="healthNotes" name="healthNotes" placeholder="List any current aches, past surgeries, or movements to avoid."></textarea>
-          </div>
+        <div id="draftStatus" class="draft-status" role="status" aria-live="polite">
+          <span id="draftStatusText"></span>
+          <a id="mailtoLink" href="mailto:planstickcoaching@proton.me">Open draft in email app</a>
         </div>
-
-        <hr class="section-divider" />
-
-        <div class="disclaimer-box">
-          <strong>Australian Health &amp; Coaching Disclaimer:</strong>
-          Coaching recommendations are for general fitness and strength development only and are not a substitute for medical advice, physiotherapy, or clinical diagnosis. If you experience pain, dizziness, or have a medical condition, please obtain clearance from an Australian GP or allied health practitioner before training.
-          <label class="checkbox-row" for="disclaimerAck">
-            <input id="disclaimerAck" name="disclaimerAck" type="checkbox" required />
-            <span>I confirm the details above are accurate and I acknowledge the Australian Health &amp; Coaching Disclaimer.</span>
-          </label>
-        </div>
-
-        <button class="submit-btn" type="submit">Preview Intake Summary</button>
       </form>
 
-      <section id="confirmation" class="confirmation" aria-live="polite">
-        <h2>Intake Summary</h2>
-        <p>This preview stays in your browser.</p>
-        <ul id="confirmationDetails"></ul>
+      <section id="manualCopySection" class="card" aria-labelledby="manual-copy-heading">
+        <h2 id="manual-copy-heading" class="section-title">No email app on this device?</h2>
+        <p class="section-desc">Copy the coaching inbox address and draft text below into Gmail, Outlook, Proton Mail, or any webmail app, then press Send.</p>
+
+        <div class="copy-block">
+          <div id="copyEmailBar" class="copy-bar" hidden>
+            <button id="copyEmailBtn" class="btn btn-secondary" type="button">Copy coaching email</button>
+            <span id="copyEmailStatus" class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <code id="coachEmail" class="email-target">planstickcoaching@proton.me</code>
+        </div>
+
+        <div class="copy-block">
+          <div id="copyDraftBar" class="copy-bar" hidden>
+            <button id="copyDraftBtn" class="btn btn-secondary" type="button">Copy draft text</button>
+            <span id="copyDraftStatus" class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <pre id="draftPreview" class="draft-preview">To: planstickcoaching@proton.me
+Subject: Coaching intake enquiry
+
+Hi,
+
+I would like to start coaching intake.
+
+Coaching tier: [Choose Training-Only, Coaching with Check-Ins, or High-Touch 1:1]
+
+Training goals:
+[Add your training goals]
+
+Weekly availability:
+[Add your weekly availability]
+
+(Initial enquiry only — no medical, injury, or payment details included.)</pre>
+        </div>
       </section>
+
+      <div class="disclaimer-box">
+        <strong>Australian Health &amp; Coaching Disclaimer:</strong>
+        Coaching recommendations are for general fitness and strength development only and are not a substitute for medical advice, physiotherapy, or clinical diagnosis. Do not send medical, injury, or payment details in this initial intake email. If you experience pain, dizziness, or have a medical condition, consult an Australian GP or allied health practitioner before training.
+      </div>
     </div>
   </main>
 
+  <script src="config.js"></script>
   <script>
     (function () {
-      const VALID_TIERS = new Set(['training-only', 'coaching-checkins', 'high-touch']);
-      const searchParams = new URLSearchParams(window.location.search);
-      const rawTier = (searchParams.get('tier') || '').trim().toLowerCase();
-      const rawSessionId = (searchParams.get('session_id') || '').trim();
+      var TIER_LABELS = {
+        'training-only': 'Tier 1 — Training-Only (A$79 one-time)',
+        'coaching-checkins': 'Tier 2 — Coaching with Check-Ins (A$199 / month)',
+        'high-touch': 'Tier 3 — High-Touch 1:1 (A$349 / month)'
+      };
+      var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+      var DEFAULT_EMAIL = 'planstickcoaching@proton.me';
 
-      const tierSelect = document.getElementById('tier');
-      const sessionIdInput = document.getElementById('sessionId');
-      const sessionBanner = document.getElementById('sessionBanner');
-      const intakeForm = document.getElementById('intakeForm');
-      const confirmation = document.getElementById('confirmation');
-      const confirmationDetails = document.getElementById('confirmationDetails');
-
-      if (VALID_TIERS.has(rawTier)) {
-        tierSelect.value = rawTier;
+      function resolveCoachingEmail(config) {
+        var raw = config && typeof config.supportEmail === 'string' ? config.supportEmail.trim() : '';
+        return EMAIL_RE.test(raw) ? raw : DEFAULT_EMAIL;
       }
 
-      if (rawSessionId) {
-        sessionIdInput.value = rawSessionId;
+      function normalizeTier(value) {
+        var cleaned = typeof value === 'string' ? value.trim().toLowerCase() : '';
+        return Object.prototype.hasOwnProperty.call(TIER_LABELS, cleaned) ? cleaned : '';
       }
 
-      if (VALID_TIERS.has(rawTier) || rawSessionId) {
-        const parts = [];
-        if (VALID_TIERS.has(rawTier)) {
-          parts.push('Tier pre-selected: ' + rawTier);
-        }
-        if (rawSessionId) {
-          parts.push('Checkout session: ' + rawSessionId);
-        }
-        sessionBanner.textContent = parts.join(' · ');
-        sessionBanner.classList.add('visible');
-      }
+      function buildDraft(email, fields) {
+        var tierSlug = normalizeTier(fields.tier);
+        var tierLabel = tierSlug ? TIER_LABELS[tierSlug] : 'Not yet selected';
+        var clientName = (fields.clientName || '').trim();
+        var goals = (fields.goals || '').trim() || '[Add your training goals]';
+        var availability = (fields.availability || '').trim() || '[Add your weekly availability]';
 
-      intakeForm.addEventListener('submit', function (event) {
-        event.preventDefault();
+        var subject = tierSlug
+          ? 'Coaching intake — ' + tierLabel
+          : 'Coaching intake enquiry';
 
-        const formData = new FormData(intakeForm);
-        const rows = [
-          ['Tier', formData.get('tier') || 'Not specified'],
-          ['Session ID', formData.get('session_id') || 'Direct intake (no session_id)'],
-          ['Client', formData.get('fullName') || ''],
-          ['Email', formData.get('email') || ''],
-          ['Timezone', formData.get('timezone') || ''],
-          ['Goal', formData.get('primaryGoal') || ''],
-          ['Training Days', (formData.get('daysPerWeek') || '') + ' / week']
+        var lines = [
+          'Hi,',
+          '',
+          'I would like to start coaching intake.',
+          '',
+          'Coaching tier: ' + tierLabel
         ];
+        if (clientName) {
+          lines.push('Name: ' + clientName);
+        }
+        lines.push(
+          '',
+          'Training goals:',
+          goals,
+          '',
+          'Weekly availability:',
+          availability,
+          '',
+          '(Initial enquiry only — no medical, injury, or payment details included.)'
+        );
 
-        confirmationDetails.innerHTML = '';
-        rows.forEach(function (pair) {
-          const li = document.createElement('li');
-          li.textContent = pair[0] + ': ' + pair[1];
-          confirmationDetails.appendChild(li);
+        var body = lines.join('\n');
+        var mailto = 'mailto:' + email +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(body);
+
+        return {
+          to: email,
+          subject: subject,
+          body: body,
+          mailto: mailto,
+          previewText: 'To: ' + email + '\nSubject: ' + subject + '\n\n' + body
+        };
+      }
+
+      function syncUrlTier(validTier) {
+        if (!window.history || typeof window.history.replaceState !== 'function' || !window.location) {
+          return;
+        }
+        var pathname = window.location.pathname || '';
+        var nextUrl = validTier
+          ? pathname + '?tier=' + encodeURIComponent(validTier)
+          : pathname;
+        try {
+          window.history.replaceState(null, '', nextUrl);
+        } catch (_err) {
+          // Ignore restricted history contexts (e.g. file:// sandboxes)
+        }
+      }
+
+      var coachingEmail = resolveCoachingEmail(window.PT_COACHING_CONFIG);
+      var searchParams = new URLSearchParams((window.location && window.location.search) || '');
+      var rawTierParam = searchParams.get('tier');
+      var validTier = normalizeTier(rawTierParam);
+
+      // Strip session_id, payment params, or invalid tier values from the URL while keeping any valid tier.
+      if (window.location && window.location.search) {
+        syncUrlTier(validTier);
+      }
+
+      var tierSelect = document.getElementById('tier');
+      var clientNameInput = document.getElementById('clientName');
+      var goalsInput = document.getElementById('goals');
+      var availabilityInput = document.getElementById('availability');
+      var tierBanner = document.getElementById('tierBanner');
+      var intakeForm = document.getElementById('intakeForm');
+      var formError = document.getElementById('formError');
+      var draftStatus = document.getElementById('draftStatus');
+      var draftStatusText = document.getElementById('draftStatusText');
+      var mailtoLink = document.getElementById('mailtoLink');
+      var coachEmailEl = document.getElementById('coachEmail');
+      var draftPreviewEl = document.getElementById('draftPreview');
+      var copyEmailBar = document.getElementById('copyEmailBar');
+      var copyEmailBtn = document.getElementById('copyEmailBtn');
+      var copyEmailStatus = document.getElementById('copyEmailStatus');
+      var copyDraftBar = document.getElementById('copyDraftBar');
+      var copyDraftBtn = document.getElementById('copyDraftBtn');
+      var copyDraftStatus = document.getElementById('copyDraftStatus');
+
+      if (copyEmailBar) {
+        copyEmailBar.hidden = false;
+      }
+      if (copyDraftBar) {
+        copyDraftBar.hidden = false;
+      }
+
+      if (coachEmailEl) {
+        coachEmailEl.textContent = coachingEmail;
+      }
+
+      if (validTier && tierSelect) {
+        tierSelect.value = validTier;
+        if (tierBanner) {
+          tierBanner.textContent = 'Selected tier: ' + TIER_LABELS[validTier];
+          tierBanner.classList.remove('warning');
+          tierBanner.classList.add('visible');
+        }
+      } else if (rawTierParam && rawTierParam.trim() && tierBanner) {
+        tierBanner.textContent = 'The coaching tier in that link was not recognised. Choose your tier below.';
+        tierBanner.classList.add('warning');
+        tierBanner.classList.add('visible');
+      }
+
+      function currentFields() {
+        return {
+          tier: tierSelect ? tierSelect.value : '',
+          clientName: clientNameInput ? clientNameInput.value : '',
+          goals: goalsInput ? goalsInput.value : '',
+          availability: availabilityInput ? availabilityInput.value : ''
+        };
+      }
+
+      function refreshDraft() {
+        var draft = buildDraft(coachingEmail, currentFields());
+        if (mailtoLink) {
+          mailtoLink.setAttribute('href', draft.mailto);
+        }
+        if (draftPreviewEl) {
+          draftPreviewEl.textContent = draft.previewText;
+        }
+        return draft;
+      }
+
+      if (tierSelect && typeof tierSelect.addEventListener === 'function') {
+        tierSelect.addEventListener('change', function () {
+          var chosen = normalizeTier(tierSelect.value);
+          syncUrlTier(chosen);
+          if (chosen && tierBanner) {
+            tierBanner.textContent = 'Selected tier: ' + TIER_LABELS[chosen];
+            tierBanner.classList.remove('warning');
+            tierBanner.classList.add('visible');
+          }
+          refreshDraft();
         });
-        confirmation.classList.add('visible');
+      }
+
+      [clientNameInput, goalsInput, availabilityInput].forEach(function (el) {
+        if (el && typeof el.addEventListener === 'function') {
+          el.addEventListener('input', refreshDraft);
+        }
       });
-      intakeForm.hidden = false;
+
+      function copyText(text, statusEl, label) {
+        if (!statusEl) return;
+        if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            statusEl.textContent = label + ' copied.';
+          }, function () {
+            statusEl.textContent = 'Select and copy the text below manually.';
+          });
+        } else {
+          statusEl.textContent = 'Select and copy the text below manually.';
+        }
+      }
+
+      if (copyEmailBtn && typeof copyEmailBtn.addEventListener === 'function') {
+        copyEmailBtn.addEventListener('click', function () {
+          copyText(coachingEmail, copyEmailStatus, 'Email address');
+        });
+      }
+
+      if (copyDraftBtn && typeof copyDraftBtn.addEventListener === 'function') {
+        copyDraftBtn.addEventListener('click', function () {
+          var draft = refreshDraft();
+          copyText(draft.previewText, copyDraftStatus, 'Draft text');
+        });
+      }
+
+      if (intakeForm) {
+        intakeForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var fields = currentFields();
+          var missing = [];
+          var firstInvalid = null;
+
+          if (!normalizeTier(fields.tier)) {
+            missing.push('a coaching tier');
+            firstInvalid = firstInvalid || tierSelect;
+          }
+          if (!fields.goals.trim()) {
+            missing.push('your training goals');
+            firstInvalid = firstInvalid || goalsInput;
+          }
+          if (!fields.availability.trim()) {
+            missing.push('your weekly availability');
+            firstInvalid = firstInvalid || availabilityInput;
+          }
+
+          if (missing.length > 0) {
+            if (formError) {
+              formError.textContent = 'Please add ' + missing.join(', ') + ' before opening your email draft.';
+              formError.classList.add('visible');
+            }
+            if (draftStatus) {
+              draftStatus.classList.remove('visible');
+            }
+            if (firstInvalid && typeof firstInvalid.focus === 'function') {
+              firstInvalid.focus();
+            }
+            return;
+          }
+
+          if (formError) {
+            formError.textContent = '';
+            formError.classList.remove('visible');
+          }
+
+          var draft = refreshDraft();
+          if (draftStatusText) {
+            draftStatusText.textContent = 'Draft ready for ' + draft.to + '. Your email has not been sent yet — press Send in your email app. ';
+          }
+          if (draftStatus) {
+            draftStatus.classList.add('visible');
+          }
+          if (mailtoLink && typeof mailtoLink.click === 'function') {
+            mailtoLink.click();
+          }
+        });
+
+        intakeForm.hidden = false;
+      }
+
+      refreshDraft();
     })();
   </script>
 </body>
